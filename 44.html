@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 4.4: Social Security Lane</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { 
+            background-color: #050505; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Inter', sans-serif; 
+            overflow: hidden;
+        }
+        
+        /* Slide Container 16:9 */
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            background: linear-gradient(to bottom right, #0f172a 0%, #020617 100%);
+            position: relative; 
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        /* Tech Grid Background */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism Cards (Base theme) */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        /* Warm Themed Glass Card (Social Security emphasis) */
+        .glass-card-warm {
+            background: rgba(65, 35, 10, 0.5); /* Dark Orange/Red Base */
+            border: 1px solid rgba(255, 159, 0, 0.3); /* Orange/Gold Border hint */
+            box-shadow: 0 8px 32px rgba(255, 159, 0, 0.2);
+        }
+
+        /* Highlight Text (Gold/Amber) */
+        .text-neon-warm { color: #facc15; text-shadow: 0 0 10px rgba(250, 204, 21, 0.4); }
+
+        /* Flow Arrow (Warm Color) */
+        .flow-arrow-warm {
+            position: relative;
+        }
+        .flow-arrow-warm::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -16px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #facc15;
+            transform: translateY(-50%);
+            animation: pulse-warm 1.5s infinite;
+        }
+        @keyframes pulse-warm {
+            0% { transform: translateY(-50%) scale(1); opacity: 1; }
+            100% { transform: translateY(-50%) scale(1.8); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container grid-bg flex flex-col">
+        
+        <!-- Header (15%) -->
+        <header class="px-12 pt-10 pb-2 z-20 border-b border-slate-800/50 bg-slate-900/60 backdrop-blur-sm">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-yellow-900/30 text-yellow-400 border border-yellow-500/30 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider font-mono">AUTH_METHOD_4.4</span>
+                        <span class="text-slate-500 text-[10px] font-mono tracking-widest">SLIDE 4.4</span>
+                    </div>
+                    <h1 class="text-4xl font-black text-white tracking-tight mb-1">Phương án 4: <span class="text-neon-warm">Cổng An sinh Xã hội & Ưu tiên (VNeID Policy)</span></h1>
+                    <p class="text-slate-400 font-light text-base">Tự động hóa chính sách miễn giảm giá vé, phục vụ đối tượng chính sách.</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content (85%) -->
+        <main class="flex-1 grid grid-cols-2 gap-0 relative z-10 h-full overflow-hidden">
+            
+            <!-- LEFT COLUMN: Visual & Storyboard (50%) -->
+            <div class="relative h-full border-r border-slate-800 group bg-slate-900/50">
+                <!-- Image Container -->
+                <div class="absolute inset-0 p-8 pb-16 flex flex-col justify-center items-center">
+                    <div class="w-full max-w-lg rounded-2xl overflow-hidden relative shadow-2xl border border-slate-700/50">
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/luong-4-4.png" 
+                             alt="Quy trình ưu tiên VNeID Social Security" 
+                             class="w-full h-auto object-cover transition-transform duration-700 transform group-hover:scale-[1.02]">
+                        
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="absolute bottom-8 left-0 right-0 text-center z-20">
+                    <div class="inline-flex items-center gap-2 bg-black/80 backdrop-blur-md border border-slate-700 px-4 py-2 rounded-full shadow-lg">
+                        <i class="ph-bold ph-heart text-yellow-400 text-sm"></i>
+                        <p class="text-slate-300 text-sm font-light">
+                            Luồng dành riêng cho <strong class="text-yellow-300">Người có công, Người cao tuổi, Người khuyết tật</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Analysis & Summary (50%) -->
+            <div class="h-full flex flex-col p-10 gap-6 justify-center bg-slate-900/20">
+                
+                <!-- BLOCK 1: Cơ chế Tự động hóa -->
+                <div class="glass-card-warm p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-gear-six text-6xl text-amber-500"></i>
+                    </div>
+
+                    <h3 class="text-sm font-bold text-amber-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-robot text-lg"></i> Cơ chế Tự động hóa (Automation Mechanism)
+                    </h3>
+
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-cloud-arrow-up text-amber-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Tích hợp API VNeID/C06</h4>
+                                <p class="text-slate-300 text-xs">Truy vấn API VNeID/C06 để tự động xác định dữ liệu An sinh xã hội của người ưu tiên.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-sign-post text-amber-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Làn Ưu tiên (Priority Lane)</h4>
+                                <p class="text-slate-300 text-xs">Bố trí Làn riêng để xử lý nhanh các trường hợp xác thực chính sách.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BLOCK 2: Lợi ích Xã hội & Quản lý -->
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group border-l-4 border-l-red-500">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-thumbs-up text-6xl text-red-500"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-red-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-heartbeat text-lg"></i> Lợi ích Xã hội & Quản lý
+                    </h3>
+                    
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4 flow-arrow-warm relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Chính sách Nhân văn</h4>
+                                <p class="text-slate-300 text-xs">Loại bỏ hoàn toàn việc phải xuất trình giấy tờ. Cổng tự động mở miễn phí.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 flow-arrow-warm relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Quản lý Ngân sách</h4>
+                                <p class="text-slate-300 text-xs">Minh bạch hóa ngân sách trợ giá vé. Chống gian lận tuyệt đối.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

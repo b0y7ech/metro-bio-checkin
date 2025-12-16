@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 4.2: VNeID QR Dual Auth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { 
+            background-color: #050505; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Inter', sans-serif; 
+            overflow: hidden;
+        }
+        
+        /* Slide Container 16:9 */
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            background: linear-gradient(to bottom right, #0f172a 0%, #020617 100%);
+            position: relative; 
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        /* Tech Grid Background */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism Cards (Base theme) */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        /* VNeID Themed Glass Card (Red emphasis) */
+        .glass-card-vneid {
+            background: rgba(65, 10, 10, 0.5); /* Dark Red Base */
+            border: 1px solid rgba(239, 68, 68, 0.3); /* Red-500 Border hint */
+            box-shadow: 0 8px 32px rgba(239, 68, 68, 0.2);
+        }
+
+        /* Highlight Text (VNeID Red) */
+        .text-neon-vneid { color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+
+        /* Flow Arrow (VNeID Red) */
+        .flow-arrow-vneid {
+            position: relative;
+        }
+        .flow-arrow-vneid::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -16px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+            transform: translateY(-50%);
+            animation: pulse-vneid 1.5s infinite;
+        }
+        @keyframes pulse-vneid {
+            0% { transform: translateY(-50%) scale(1); opacity: 1; }
+            100% { transform: translateY(-50%) scale(1.8); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container grid-bg flex flex-col">
+        
+        <!-- Header (15%) -->
+        <header class="px-12 pt-10 pb-2 z-20 border-b border-slate-800/50 bg-slate-900/60 backdrop-blur-sm">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-red-900/30 text-red-400 border border-red-500/30 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider font-mono">AUTH_METHOD_4.2</span>
+                        <span class="text-slate-500 text-[10px] font-mono tracking-widest">SLIDE 4.2</span>
+                    </div>
+                    <h1 class="text-4xl font-black text-white tracking-tight mb-1">Phương án 2: <span class="text-neon-vneid">Định danh Kép (VNeID QR + Sinh trắc học)</span></h1>
+                    <p class="text-slate-400 font-light text-base">Sử dụng Mã định danh VNeID cho Khách hàng mới và Tích hợp An sinh Xã hội.</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content (85%) -->
+        <main class="flex-1 grid grid-cols-2 gap-0 relative z-10 h-full overflow-hidden">
+            
+            <!-- LEFT COLUMN: Visual & Storyboard (50%) -->
+            <div class="relative h-full border-r border-slate-800 group bg-slate-900/50">
+                <!-- Image Container -->
+                <div class="absolute inset-0 p-8 pb-16 flex flex-col justify-center items-center">
+                    <div class="w-full max-w-lg rounded-2xl overflow-hidden relative shadow-2xl border border-slate-700/50">
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/luong-4-2.png" 
+                             alt="Quy trình xác thực VNeID QR và Khuôn mặt" 
+                             class="w-full h-auto object-cover transition-transform duration-700 transform group-hover:scale-[1.02]">
+                        
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="absolute bottom-8 left-0 right-0 text-center z-20">
+                    <div class="inline-flex items-center gap-2 bg-black/80 backdrop-blur-md border border-slate-700 px-4 py-2 rounded-full shadow-lg">
+                        <i class="ph-bold ph-key text-red-400 text-sm"></i>
+                        <p class="text-slate-300 text-sm font-light">
+                            Yếu tố <strong class="text-red-300">SỞ HỮU (QR)</strong> và Yếu tố <strong class="text-red-300">SINH TRẮC (Khuôn mặt)</strong> để xác thực.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Analysis & Summary (50%) -->
+            <div class="h-full flex flex-col p-10 gap-6 justify-center bg-slate-900/20">
+                
+                <!-- BLOCK 1: Cơ chế & An ninh -->
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-shield-check text-6xl text-red-500"></i>
+                    </div>
+
+                    <h3 class="text-sm font-bold text-red-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-lock-key text-lg"></i> Cơ chế & An ninh (Security & Mechanism)
+                    </h3>
+
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-qrcode text-red-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Quét QR Code VNeID (mã động)</h4>
+                                <p class="text-slate-400 text-xs">Mã động thay đổi liên tục + So khớp khuôn mặt 1:1.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-cloud-check text-red-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Kết nối CSDL Quốc gia</h4>
+                                <p class="text-slate-400 text-xs">Kết nối API trực tiếp với <strong class="text-red-300">Cục C06</strong>. Ngăn chặn giả mạo cao hơn QR code thường.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BLOCK 2: Lợi ích & Tốc độ -->
+                <div class="glass-card-vneid p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-wallet text-6xl text-yellow-500"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-yellow-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-rocket-launch text-lg"></i> Lợi ích & Tốc độ
+                    </h3>
+                    
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4 flow-arrow-vneid relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-yellow-400 font-bold text-sm">Không cần Thẻ vật lý</h4>
+                                <p class="text-slate-300 text-xs">Sử dụng Mã định danh VNeID duy nhất trên thiết bị di động.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 flow-arrow-vneid relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-red-400 font-bold text-sm">Tốc độ Xử lý</h4>
+                                <p class="text-slate-300 text-xs">Thời gian xử lý: <strong class="text-white">~3-5 giây/người</strong> (Do cần thao tác mở app và quét mã).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

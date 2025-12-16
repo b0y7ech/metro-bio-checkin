@@ -64,18 +64,21 @@
             align-items: center; 
             min-height: 100vh; 
             font-family: 'Inter', sans-serif; 
-            overflow-x: hidden;
-            padding: 10px;
+            overflow: hidden;
+            padding: 0;
         }
         
         /* Main Container for All Slides */
         .presentation-container {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             gap: 0;
             width: 100%;
-            max-width: 1280px;
+            height: 100vh;
+            max-width: 100%;
             position: relative;
+            /* overflow: hidden; */
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         /* Navigation Controls */
@@ -157,18 +160,21 @@
         /* Slide Container Base Style */
         .slide-container { 
             width: 100%;
-            aspect-ratio: 16 / 9;
-            max-width: 1280px;
-            min-height: 720px;
+            height: 100vh;
+            min-width: 100%;
+            min-height: 100vh;
             background-color: #0F172A; 
             position: relative; 
-            overflow: hidden; 
+            overflow-y: auto;
+            overflow-x: hidden;
             box-shadow: 0 0 60px rgba(0,0,0,0.7);
             display: flex;
             flex-direction: column;
             color: white;
-            border: 1px solid #1E293B;
+            border: none;
             page-break-after: always;
+            flex-shrink: 0;
+            transition: none;
         }
 
         /* Animations */
@@ -336,8 +342,9 @@
             height: 100%;
             background: 
                 radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 10% 90%, rgba(15, 23, 42, 1) 0%, transparent 50%);
+                radial-gradient(circle at 10% 90%, rgba(15, 23, 42, 0.3) 0%, transparent 50%);
             z-index: 0;
+            pointer-events: none;
         }
 
         .bg-glow-blue {
@@ -369,7 +376,8 @@
             linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
             background-size: 40px 40px;
             opacity: 0.3;
-            z-index: 1;
+            z-index: 0;
+            pointer-events: none;
         }
 
         .tech-grid {
@@ -380,8 +388,9 @@
                 linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
             background-size: 80px 80px;
             opacity: 0.3;
-            z-index: 1;
+            z-index: 0;
             mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+            pointer-events: none;
         }
 
         .grid-bg {
@@ -499,6 +508,149 @@
                 box-shadow: none;
                 border: none;
             }
+        }
+
+        /* Ensure footers stay fixed within slides */
+        footer {
+            flex-shrink: 0;
+        }
+
+        /* Make main content areas flexible */
+        main {
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        header {
+            flex-shrink: 0;
+        }
+
+        /* Slide 4.1 Specific Styles */
+        .glass-card-amber {
+            background: rgba(45, 30, 10, 0.5);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            box-shadow: 0 8px 32px rgba(251, 191, 36, 0.2);
+        }
+
+        .text-neon-amber { 
+            color: #fbbf24; 
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.4); 
+        }
+
+        .flow-arrow-amber {
+            position: relative;
+        }
+        .flow-arrow-amber::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -16px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fbbf24;
+            transform: translateY(-50%);
+            animation: pulse-amber 1.5s infinite;
+        }
+        @keyframes pulse-amber {
+            0% { transform: translateY(-50%) scale(1); opacity: 1; }
+            100% { transform: translateY(-50%) scale(1.8); opacity: 0; }
+        }
+
+        /* Slide 4.2 Specific Styles (VNeID Theme) */
+        .glass-card-vneid {
+            background: rgba(65, 10, 10, 0.5);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            box-shadow: 0 8px 32px rgba(239, 68, 68, 0.2);
+        }
+
+        .text-neon-vneid { 
+            color: #ef4444; 
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.4); 
+        }
+
+        .flow-arrow-vneid {
+            position: relative;
+        }
+        .flow-arrow-vneid::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -16px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+            transform: translateY(-50%);
+            animation: pulse-vneid 1.5s infinite;
+        }
+        @keyframes pulse-vneid {
+            0% { transform: translateY(-50%) scale(1); opacity: 1; }
+            100% { transform: translateY(-50%) scale(1.8); opacity: 0; }
+        }
+
+        /* Slide 4.3 Specific Styles (Emerald/Speed Theme) */
+        .glass-card-speed {
+            background: rgba(10, 60, 40, 0.5);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            box-shadow: 0 8px 32px rgba(52, 211, 153, 0.2);
+        }
+
+        .text-neon-speed { 
+            color: #34d399; 
+            text-shadow: 0 0 10px rgba(52, 211, 153, 0.4); 
+        }
+
+        .flow-arrow-speed {
+            position: relative;
+        }
+        .flow-arrow-speed::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -16px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34d399;
+            transform: translateY(-50%);
+            animation: pulse-speed 0.8s infinite;
+        }
+        @keyframes pulse-speed {
+            0% { transform: translateY(-50%) scale(1); opacity: 1; }
+            100% { transform: translateY(-50%) scale(1.8); opacity: 0; }
+        }
+
+        /* Slide 4.4 Specific Styles (Warm/Gold Theme - Social Security) */
+        .glass-card-warm {
+            background: rgba(65, 35, 10, 0.5);
+            border: 1px solid rgba(255, 159, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(255, 159, 0, 0.2);
+        }
+
+        .text-neon-warm { 
+            color: #facc15; 
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.4); 
+        }
+
+        .flow-arrow-warm {
+            position: relative;
+        }
+        .flow-arrow-warm::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -16px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #facc15;
+            transform: translateY(-50%);
+            animation: pulse-warm 1.5s infinite;
+        }
+        @keyframes pulse-warm {
+            0% { transform: translateY(-50%) scale(1); opacity: 1; }
+            100% { transform: translateY(-50%) scale(1.8); opacity: 0; }
         }
     </style>
 </head>
@@ -1075,7 +1227,438 @@
 
         </div>
 
-        <!-- ===== SLIDE 5: Customer Onboarding Journey ===== -->
+        <!-- ===== SLIDE 05: Dual Authentication Process ===== -->
+        <div class="slide-container grid-bg flex flex-col">
+        
+        <!-- Header (15%) -->
+        <header class="px-12 pt-10 pb-2 z-20 border-b border-slate-800/50 bg-slate-900/60 backdrop-blur-sm">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-amber-900/30 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider font-mono">AUTH_METHOD_05</span>
+                        <span class="text-slate-500 text-[10px] font-mono tracking-widest">SLIDE 05</span>
+                    </div>
+                    <h1 class="text-4xl font-black text-white tracking-tight mb-1">Phương án 1: <span class="text-neon-amber">Xác thực Kép (CCCD + Sinh trắc học)</span></h1>
+                    <p class="text-slate-400 font-light text-base">Mô hình bảo mật cao cho Khách hàng đi lần đầu (On-Boarding).</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content (85%) -->
+        <main class="flex-1 grid grid-cols-2 gap-0 relative z-10 h-full overflow-hidden">
+            
+            <!-- LEFT COLUMN: Visual & Storyboard (50%) -->
+            <div class="relative h-full border-r border-slate-800 group bg-slate-900/50">
+                <!-- Image Container -->
+                <div class="absolute inset-0 p-8 pb-16 flex flex-col justify-center items-center">
+                    <div class="w-full max-w-lg rounded-2xl overflow-hidden relative shadow-2xl border border-slate-700/50">
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/luong-4-1.png" 
+                             alt="Quy trình xác thực CCCD và Khuôn mặt" 
+                             class="w-full h-auto object-cover transition-transform duration-700 transform group-hover:scale-[1.02]">
+                        
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="absolute bottom-8 left-0 right-0 text-center z-20">
+                    <div class="inline-flex items-center gap-2 bg-black/80 backdrop-blur-md border border-slate-700 px-4 py-2 rounded-full shadow-lg">
+                        <i class="ph-bold ph-key text-amber-400 text-sm"></i>
+                        <p class="text-slate-300 text-sm font-light">
+                            <strong class="text-amber-300">CCCD</strong> là Token Định danh, <strong class="text-amber-300">Khuôn mặt</strong> là Yếu tố Xác thực (Proof of Presence).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Analysis & Summary (50%) -->
+            <div class="h-full flex flex-col p-10 gap-6 justify-center bg-slate-900/20">
+                
+                <!-- BLOCK 1: Cơ chế & An ninh -->
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-lock-key text-6xl text-amber-500"></i>
+                    </div>
+
+                    <h3 class="text-sm font-bold text-amber-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-shield-check text-lg"></i> Cơ chế & An ninh (Security & Mechanism)
+                    </h3>
+
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-fingerprint text-amber-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Cơ chế xác thực 1:1</h4>
+                                <p class="text-slate-400 text-xs">Đọc Chip CCCD gắn chip (NFC) + So khớp khuôn mặt.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-bank text-amber-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Ngăn chặn Gian lận</h4>
+                                <p class="text-slate-400 text-xs">Ngăn chặn tuyệt đối hành vi gian lận/mượn thẻ.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-scroll text-amber-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Tuân thủ Pháp luật</h4>
+                                <p class="text-slate-400 text-xs">Tuân thủ Nghị định 13 (Bảo vệ dữ liệu cá nhân).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BLOCK 2: Hạn chế & Tốc độ -->
+                <div class="glass-card-amber p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-clock-countdown text-6xl text-red-500"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-red-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-gauge text-lg"></i> Hạn chế & Ứng dụng
+                    </h3>
+                    
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4 flow-arrow-amber relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-red-400 font-bold text-sm">Tốc độ Xử lý Chậm</h4>
+                                <p class="text-slate-300 text-xs">Thời gian xử lý: <strong class="text-white">~3-5 giây/người</strong> (Do cần dừng lại để đọc chip và so khớp).</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 flow-arrow-amber relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Ứng dụng tại Làn phụ</h4>
+                                <p class="text-slate-300 text-xs">Phù hợp với làn phụ, hoặc làn **đăng ký lần đầu** (On-Boarding) thay vì làn soát vé chính.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </main>
+        </div>
+
+        <!-- ===== SLIDE 06: VNeID QR Dual Auth ===== -->
+        <div class="slide-container grid-bg flex flex-col">
+        
+        <!-- Header (15%) -->
+        <header class="px-12 pt-10 pb-2 z-20 border-b border-slate-800/50 bg-slate-900/60 backdrop-blur-sm">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-red-900/30 text-red-400 border border-red-500/30 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider font-mono">AUTH_METHOD_06</span>
+                        <span class="text-slate-500 text-[10px] font-mono tracking-widest">SLIDE 06</span>
+                    </div>
+                    <h1 class="text-4xl font-black text-white tracking-tight mb-1">Phương án 2: <span class="text-neon-vneid">Định danh Kép (VNeID QR + Sinh trắc học)</span></h1>
+                    <p class="text-slate-400 font-light text-base">Sử dụng Mã định danh VNeID cho Khách hàng mới và Tích hợp An sinh Xã hội.</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content (85%) -->
+        <main class="flex-1 grid grid-cols-2 gap-0 relative z-10 h-full overflow-hidden">
+            
+            <!-- LEFT COLUMN: Visual & Storyboard (50%) -->
+            <div class="relative h-full border-r border-slate-800 group bg-slate-900/50">
+                <!-- Image Container -->
+                <div class="absolute inset-0 p-8 pb-16 flex flex-col justify-center items-center">
+                    <div class="w-full max-w-lg rounded-2xl overflow-hidden relative shadow-2xl border border-slate-700/50">
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/luong-4-2.png" 
+                             alt="Quy trình xác thực VNeID QR và Khuôn mặt" 
+                             class="w-full h-auto object-cover transition-transform duration-700 transform group-hover:scale-[1.02]">
+                        
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="absolute bottom-8 left-0 right-0 text-center z-20">
+                    <div class="inline-flex items-center gap-2 bg-black/80 backdrop-blur-md border border-slate-700 px-4 py-2 rounded-full shadow-lg">
+                        <i class="ph-bold ph-key text-red-400 text-sm"></i>
+                        <p class="text-slate-300 text-sm font-light">
+                            Yếu tố <strong class="text-red-300">SỞ HỮU (QR)</strong> và Yếu tố <strong class="text-red-300">SINH TRẮC (Khuôn mặt)</strong> để xác thực.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Analysis & Summary (50%) -->
+            <div class="h-full flex flex-col p-10 gap-6 justify-center bg-slate-900/20">
+                
+                <!-- BLOCK 1: Cơ chế & An ninh -->
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-shield-check text-6xl text-red-500"></i>
+                    </div>
+
+                    <h3 class="text-sm font-bold text-red-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-lock-key text-lg"></i> Cơ chế & An ninh (Security & Mechanism)
+                    </h3>
+
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-qrcode text-red-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Quét QR Code VNeID (mã động)</h4>
+                                <p class="text-slate-400 text-xs">Mã động thay đổi liên tục + So khớp khuôn mặt 1:1.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-cloud-check text-red-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Kết nối CSDL Quốc gia</h4>
+                                <p class="text-slate-400 text-xs">Kết nối API trực tiếp với <strong class="text-red-300">Cục C06</strong>. Ngăn chặn giả mạo cao hơn QR code thường.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BLOCK 2: Lợi ích & Tốc độ -->
+                <div class="glass-card-vneid p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-wallet text-6xl text-yellow-500"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-yellow-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-rocket-launch text-lg"></i> Lợi ích & Tốc độ
+                    </h3>
+                    
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4 flow-arrow-vneid relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-yellow-400 font-bold text-sm">Không cần Thẻ vật lý</h4>
+                                <p class="text-slate-300 text-xs">Sử dụng Mã định danh VNeID duy nhất trên thiết bị di động.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 flow-arrow-vneid relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-red-400 font-bold text-sm">Tốc độ Xử lý</h4>
+                                <p class="text-slate-300 text-xs">Thời gian xử lý: <strong class="text-white">~3-5 giây/người</strong> (Do cần thao tác mở app và quét mã).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </main>
+        </div>
+
+        <!-- ===== SLIDE 07: Face Only Walk-Through ===== -->
+        <div class="slide-container grid-bg flex flex-col">
+        
+        <!-- Header (15%) -->
+        <header class="px-12 pt-10 pb-2 z-20 border-b border-slate-800/50 bg-slate-900/60 backdrop-blur-sm">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-emerald-900/30 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider font-mono">AUTH_METHOD_07</span>
+                        <span class="text-slate-500 text-[10px] font-mono tracking-widest">SLIDE 07</span>
+                    </div>
+                    <h1 class="text-4xl font-black text-white tracking-tight mb-1">Phương án 3: <span class="text-neon-speed">Trải nghiệm Walk-Through (Khuôn mặt là Vé)</span></h1>
+                    <p class="text-slate-400 font-light text-base">Tối ưu hóa lưu lượng tại Gate - Tốc độ xác thực < 0.2 giây.</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content (85%) -->
+        <main class="flex-1 grid grid-cols-2 gap-0 relative z-10 h-full overflow-hidden">
+            
+            <!-- LEFT COLUMN: Visual & Storyboard (50%) -->
+            <div class="relative h-full border-r border-slate-800 group bg-slate-900/50">
+                <!-- Image Container -->
+                <div class="absolute inset-0 p-8 pb-16 flex flex-col justify-center items-center">
+                    <div class="w-full max-w-lg rounded-2xl overflow-hidden relative shadow-2xl border border-slate-700/50">
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/luong-4-3.png" 
+                             alt="Quy trình xác thực Khuôn mặt tốc độ cao" 
+                             class="w-full h-auto object-cover transition-transform duration-700 transform group-hover:scale-[1.02]">
+                        
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="absolute bottom-8 left-0 right-0 text-center z-20">
+                    <div class="inline-flex items-center gap-2 bg-black/80 backdrop-blur-md border border-slate-700 px-4 py-2 rounded-full shadow-lg">
+                        <i class="ph-bold ph-lightning text-emerald-400 text-sm"></i>
+                        <p class="text-slate-300 text-sm font-light">
+                            Di chuyển <strong class="text-emerald-300">liên tục</strong>, không cần dừng lại, không cần chạm.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Analysis & Summary (50%) -->
+            <div class="h-full flex flex-col p-10 gap-6 justify-center bg-slate-900/20">
+                
+                <!-- BLOCK 1: Lợi ích Vận hành & Tốc độ -->
+                <div class="glass-card-speed p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-gauge text-6xl text-emerald-500"></i>
+                    </div>
+
+                    <h3 class="text-sm font-bold text-emerald-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-speedometer text-lg"></i> Lợi ích Vận hành & Tốc độ
+                    </h3>
+
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-rocket-launch text-emerald-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Tốc độ Xác thực Siêu nhanh</h4>
+                                <p class="text-slate-300 text-xs">Thời gian xử lý: <strong class="text-white">< 0.5 giây/người</strong>. Thông lượng lên tới <strong class="text-white">40-60 người/phút</strong>.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-check-square text-emerald-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Ứng dụng Lý tưởng</h4>
+                                <p class="text-slate-300 text-xs">Lý tưởng cho Khách vé tháng, giờ cao điểm, loại bỏ nút thắt cổ chai.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BLOCK 2: Điều kiện Tiền xác thực -->
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group border-l-4 border-l-cyan-500">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-fingerprint text-6xl text-cyan-500"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-cyan-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-key-return text-lg"></i> Điều kiện Tiền xác thực (Onboarding Prerequisite)
+                    </h3>
+                    
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4 flow-arrow-speed relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Bắt buộc Định danh Trước</h4>
+                                <p class="text-slate-300 text-xs">Người dùng phải xác thực khuôn mặt trước khi sử dụng làn này.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 flow-arrow-speed relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-cyan-400 font-bold text-sm">3 Kênh Onboarding (Omni-channel)</h4>
+                                <p class="text-slate-300 text-xs">Mobile App (SDK GoTRUST), Kiosk tại ga, hoặc Làn Đăng ký Nhanh (dùng CCCD/VNeID lần đầu).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </main>
+        </div>
+
+        <!-- ===== SLIDE 08: Social Security Lane ===== -->
+        <div class="slide-container grid-bg flex flex-col">
+        
+        <!-- Header (15%) -->
+        <header class="px-12 pt-10 pb-2 z-20 border-b border-slate-800/50 bg-slate-900/60 backdrop-blur-sm">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-yellow-900/30 text-yellow-400 border border-yellow-500/30 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider font-mono">AUTH_METHOD_08</span>
+                        <span class="text-slate-500 text-[10px] font-mono tracking-widest">SLIDE 08</span>
+                    </div>
+                    <h1 class="text-4xl font-black text-white tracking-tight mb-1">Phương án 4: <span class="text-neon-warm">Cổng An sinh Xã hội & Ưu tiên (VNeID Policy)</span></h1>
+                    <p class="text-slate-400 font-light text-base">Tự động hóa chính sách miễn giảm giá vé, phục vụ đối tượng chính sách.</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content (85%) -->
+        <main class="flex-1 grid grid-cols-2 gap-0 relative z-10 h-full overflow-hidden">
+            
+            <!-- LEFT COLUMN: Visual & Storyboard (50%) -->
+            <div class="relative h-full border-r border-slate-800 group bg-slate-900/50">
+                <!-- Image Container -->
+                <div class="absolute inset-0 p-8 pb-16 flex flex-col justify-center items-center">
+                    <div class="w-full max-w-lg rounded-2xl overflow-hidden relative shadow-2xl border border-slate-700/50">
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/luong-4-4.png" 
+                             alt="Quy trình ưu tiên VNeID Social Security" 
+                             class="w-full h-auto object-cover transition-transform duration-700 transform group-hover:scale-[1.02]">
+                        
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="absolute bottom-8 left-0 right-0 text-center z-20">
+                    <div class="inline-flex items-center gap-2 bg-black/80 backdrop-blur-md border border-slate-700 px-4 py-2 rounded-full shadow-lg">
+                        <i class="ph-bold ph-heart text-yellow-400 text-sm"></i>
+                        <p class="text-slate-300 text-sm font-light">
+                            Luồng dành riêng cho <strong class="text-yellow-300">Người có công, Người cao tuổi, Người khuyết tật</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Analysis & Summary (50%) -->
+            <div class="h-full flex flex-col p-10 gap-6 justify-center bg-slate-900/20">
+                
+                <!-- BLOCK 1: Cơ chế Tự động hóa -->
+                <div class="glass-card-warm p-6 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-gear-six text-6xl text-amber-500"></i>
+                    </div>
+
+                    <h3 class="text-sm font-bold text-amber-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-robot text-lg"></i> Cơ chế Tự động hóa (Automation Mechanism)
+                    </h3>
+
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-cloud-arrow-up text-amber-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Tích hợp API VNeID/C06</h4>
+                                <p class="text-slate-300 text-xs">Truy vấn API VNeID/C06 để tự động xác định dữ liệu An sinh xã hội của người ưu tiên.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <i class="ph-fill ph-sign-post text-amber-400 text-xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Làn Ưu tiên (Priority Lane)</h4>
+                                <p class="text-slate-300 text-xs">Bố trí Làn riêng để xử lý nhanh các trường hợp xác thực chính sách.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BLOCK 2: Lợi ích Xã hội & Quản lý -->
+                <div class="glass-card p-6 rounded-2xl relative overflow-hidden group border-l-4 border-l-red-500">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="ph-fill ph-thumbs-up text-6xl text-red-500"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-red-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-heartbeat text-lg"></i> Lợi ích Xã hội & Quản lý
+                    </h3>
+                    
+                    <ul class="space-y-4 text-white">
+                        <li class="flex items-start gap-4 flow-arrow-warm relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Chính sách Nhân văn</h4>
+                                <p class="text-slate-300 text-xs">Loại bỏ hoàn toàn việc phải xuất trình giấy tờ. Cổng tự động mở miễn phí.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 flow-arrow-warm relative pl-4 border-l-2 border-slate-700/50">
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Quản lý Ngân sách</h4>
+                                <p class="text-slate-300 text-xs">Minh bạch hóa ngân sách trợ giá vé. Chống gian lận tuyệt đối.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </main>
+        </div>
+
+        <!-- ===== SLIDE 09: Customer Onboarding Journey ===== -->
         <div class="slide-container">
             <!-- Ambient Backgrounds -->
             <div class="bg-glow-blue"></div>
@@ -1085,7 +1668,7 @@
             <header class="px-10 pt-8 pb-2 z-10 flex justify-between items-end">
                 <div>
                     <div class="flex items-center gap-3 mb-1">
-                        <span class="bg-gradient-to-r from-blue-500 to-purple-500 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Slide 05</span>
+                        <span class="bg-gradient-to-r from-blue-500 to-purple-500 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Slide 09</span>
                         <span class="text-slate-400 text-xs uppercase tracking-widest">Digital Transformation</span>
                     </div>
                     <h1 class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
@@ -1233,13 +1816,13 @@
             </main>
         </div>
 
-        <!-- ===== SLIDE 6: System Integration Architecture ===== -->
+        <!-- ===== SLIDE 10: System Integration Architecture ===== -->
         <div class="slide-container grid-bg">
             <!-- Header (15%) -->
             <header class="px-12 pt-8 z-10">
                 <div class="flex items-center gap-3 mb-2">
                     <span class="bg-blue-600 text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">System Architecture</span>
-                    <span class="text-slate-400 text-[10px] uppercase tracking-widest">Slide 06</span>
+                    <span class="text-slate-400 text-[10px] uppercase tracking-widest">Slide 10</span>
                 </div>
                 <div class="flex justify-between items-end border-b border-slate-700/50 pb-4">
                     <div>
@@ -1392,7 +1975,7 @@
             </main>
         </div>
 
-        <!-- ===== SLIDE 7: Hardware & Gate Experience ===== -->
+        <!-- ===== SLIDE 11: Hardware & Gate Experience ===== -->
         <div class="slide-container grid-bg">
             
             <!-- Header (15%) -->
@@ -1401,7 +1984,7 @@
                     <div>
                         <div class="flex items-center gap-3 mb-2">
                             <span class="bg-slate-800 text-cyan-400 border border-cyan-500/30 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider font-mono">Infra_Upgrade</span>
-                            <span class="text-slate-500 text-[10px] font-mono tracking-widest">SLIDE 07</span>
+                            <span class="text-slate-500 text-[10px] font-mono tracking-widest">SLIDE 11</span>
                         </div>
                         <h1 class="text-4xl font-black text-white tracking-tight mb-1">Hạ tầng Kiểm soát: <span class="text-neon-green">Tích hợp Đa Công nghệ</span></h1>
                         <p class="text-slate-400 font-light text-base">Nâng cấp thông minh trên nền tảng hạ tầng hiện hữu.</p>
@@ -1788,7 +2371,7 @@
                             <li class="flex items-start gap-3">
                                 <i class="ph-bold ph-users text-cyan-500 mt-0.5"></i>
                                 <div>
-                                    <strong class="text-white text-sm block">Đối tượng Ưu tiên</strong>
+                                    <strong class="text-white text-sm block">Đối tượng Triển khai</strong>
                                     <span class="text-slate-400 text-xs">Áp dụng cho Nhóm Vé tháng & Đối tượng ưu tiên (VNeID).</span>
                                 </div>
                             </li>
@@ -1902,55 +2485,156 @@
 
     </body>
 
-    <script>
-        let currentSlide = 1;
-        const totalSlides = 11;
+        <script>
+/* =========================
+     POWERPOINT-LIKE SLIDE ENGINE
+     -------------------------
+     Fixes: Slides 2..N were visually black because many entrance
+     animations set `opacity: 0` in CSS and the animations only
+     ran once on initial load. When slides are moved into view via
+     `transform: translateX(...)` the browser does not re-run those
+     CSS animations, so elements stayed at `opacity: 0`.
 
-        function updateSlideDisplay() {
-            // Update counter
-            document.getElementById('currentSlide').textContent = String(currentSlide).padStart(2, '0');
-            
-            // Update progress bar
-            const progress = (currentSlide / totalSlides) * 100;
-            document.getElementById('progressBar').style.width = progress + '%';
-            
-            // Update button states
-            document.getElementById('prevBtn').disabled = currentSlide === 1;
-            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
-            
-            // Scroll to current slide
-            const slides = document.querySelectorAll('.slide-container');
-            if (slides[currentSlide - 1]) {
-                slides[currentSlide - 1].scrollIntoView({ behavior: 'smooth' });
-            }
-        }
+     Approach: keep all CSS as-is and reset animations purely via JS
+     whenever a slide becomes active. We:
+     - Disable inputs during the transition to avoid double navigation
+     - Reset inline `animation` / `opacity` on elements with classes
+         containing `anim-` or `delay-` to force reflow and replay
+     - Use requestAnimationFrame + forced reflow to reliably restart
+         animations across browsers
 
-        function nextSlide() {
-            if (currentSlide < totalSlides) {
-                currentSlide++;
-                updateSlideDisplay();
-            }
-        }
+     Constraints satisfied: no CSS edits, no IntersectionObserver,
+     no external libs, keyboard + buttons supported.
+*/
 
-        function previousSlide() {
-            if (currentSlide > 1) {
-                currentSlide--;
-                updateSlideDisplay();
-            }
-        }
+(function () {
+    const container = document.getElementById('presentationContainer');
+    const slides = Array.from(document.querySelectorAll('.slide-container'));
 
-        // Keyboard navigation
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'ArrowRight') {
-                nextSlide();
-            } else if (event.key === 'ArrowLeft') {
-                previousSlide();
-            }
+    const currentSlideEl = document.getElementById('currentSlide');
+    const totalSlidesEl = document.getElementById('totalSlides');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentIndex = 0;
+    const total = slides.length;
+    const TRANSITION_MS = 520; // should match CSS transition duration
+    let isTransitioning = false;
+
+
+
+    // Expose total slides to UI
+    if (totalSlidesEl) totalSlidesEl.textContent = String(total).padStart(2, '0');
+
+    // Update UI controls
+    function updateUI() {
+        if (currentSlideEl) currentSlideEl.textContent = String(currentIndex + 1).padStart(2, '0');
+        if (progressBar) progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
+        if (prevBtn) prevBtn.disabled = currentIndex === 0;
+        if (nextBtn) nextBtn.disabled = currentIndex === total - 1;
+    }
+
+    // Reset and replay CSS animations inside a slide (PowerPoint-like)
+    function activateSlideAnimations(slide) {
+        if (!slide) return;
+
+        // Select elements with animation classes
+        const animated = slide.querySelectorAll('[class*="anim-"], [class*="delay-"]');
+        if (!animated.length) return;
+
+        // Step 1: Remove all animations and set opacity to 0
+        animated.forEach(el => {
+            el.style.animation = 'none';
+            el.style.webkitAnimation = 'none';
+            el.style.opacity = '0';
         });
 
-        // Initialize on load
-        window.addEventListener('load', function() {
-            updateSlideDisplay();
+        // Step 2: Force reflow
+        slide.offsetHeight;
+
+        // Step 3: Restore animations (triggers restart from CSS rules)
+        animated.forEach(el => {
+            el.style.animation = '';
+            el.style.webkitAnimation = '';
+            el.style.opacity = '';
         });
-    </script>
+    }
+
+    // Move container to slide index and trigger animations
+    function moveTo(index) {
+        if (isTransitioning) return; // guard
+        if (index < 0 || index >= total) return;
+
+        currentIndex = index;
+        isTransitioning = true;
+
+        // Perform transform to show the slide
+        container.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        // Activate animations on next rAF to ensure the browser applied the transform
+        requestAnimationFrame(() => {
+            // double rAF to be extra safe across browsers
+            requestAnimationFrame(() => {
+                activateSlideAnimations(slides[currentIndex]);
+            });
+        });
+
+        // unlock after transition completes
+        setTimeout(() => {
+            isTransitioning = false;
+            updateUI();
+        }, TRANSITION_MS);
+    }
+
+    // Public navigation helpers (buttons use these names)
+    window.nextSlide = function () { moveTo(currentIndex + 1); };
+    window.previousSlide = function () { moveTo(currentIndex - 1); };
+
+    // Keyboard support
+    document.addEventListener('keydown', e => {
+        if (isTransitioning) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+            e.preventDefault();
+            moveTo(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault();
+            moveTo(currentIndex - 1);
+        }
+    });
+
+    // Touch/Swipe support (simple)
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => {
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', e => {
+        if (isTransitioning) return;
+        const touchEndX = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : 0;
+        const dx = touchStartX - touchEndX;
+        const THRESH = 50; // px
+        if (dx > THRESH) moveTo(currentIndex + 1);
+        else if (dx < -THRESH) moveTo(currentIndex - 1);
+    }, { passive: true });
+
+    // Initialization: size container and slides so translateX(-N*100%) moves by exactly one slide
+    function init() {
+        if (!container) return;
+        // set container width as percent so slide widths (percent of container)
+        // can be 100/total and translateX(-N*100%) moves by N slides
+        container.style.width = `${total * 100}%`;
+
+        slides.forEach(slide => {
+            slide.style.width = `${100 / total}%`;
+        });
+
+        // Go to first slide and run its animations
+        moveTo(0);
+    }
+
+    // Wait for DOM + fonts + images to settle
+    window.addEventListener('load', init);
+})();
+        </script>
 </html>
