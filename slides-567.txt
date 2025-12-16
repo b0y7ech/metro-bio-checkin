@@ -1,0 +1,15 @@
+==== SLIDES 5, 6, 7 CONTENT PREPARED ====
+
+Slide 5: Quy trình Onboarding - Đa điểm chạm (Online & Offline)
+- Header: Quy trình Onboarding: Định danh Đa điểm chạm  
+- Main: 2 cột - Kênh Online (App Metro với SDK GoTRUST) vs Kênh Tại chỗ (Kiosk Nhà ga)
+
+Slide 6: System Integration Architecture
+- Header: Mô hình Tích hợp: GoTRUST x FPT IS
+- Main: 3 Layers (App/UI, Backend/API, Edge/Station) + Visual deployment
+
+Slide 7: Hardware & Gate Experience  
+- Header: Hạ tầng Kiểm soát: Tích hợp Đa Công nghệ
+- Main: Left - 3D Gate Visual, Right - UX Flow Timeline
+
+These will be added now...

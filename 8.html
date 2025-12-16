@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 8: Data Center & Security</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { 
+            background-color: #050505; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Inter', sans-serif; 
+            overflow: hidden;
+        }
+        
+        /* Slide Container 16:9 */
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            background: linear-gradient(to bottom right, #0f172a 0%, #020617 100%);
+            position: relative; 
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        /* Tech Grid Background */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Neon Glow Text */
+        .text-neon-cyan { color: #22d3ee; text-shadow: 0 0 15px rgba(34, 211, 238, 0.4); }
+        .text-neon-emerald { color: #34d399; text-shadow: 0 0 15px rgba(52, 211, 153, 0.4); }
+        
+        /* Decorative Elements */
+        .tech-line-decoration {
+            position: relative;
+        }
+        .tech-line-decoration::before {
+            content: '';
+            position: absolute;
+            left: -1px; top: 10%; bottom: 10%;
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, #3b82f6, transparent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container grid-bg">
+        
+        <!-- Header (15%) -->
+        <header class="px-12 pt-10 pb-2 z-20 border-b border-slate-800/50 bg-slate-900/60 backdrop-blur-sm">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-blue-900/30 text-blue-400 border border-blue-500/30 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider font-mono">Security_Layer_08</span>
+                        <span class="text-slate-500 text-[10px] font-mono tracking-widest">SLIDE 08</span>
+                    </div>
+                    <h1 class="text-4xl font-black text-white tracking-tight mb-1">Hạ tầng Dữ liệu & <span class="text-neon-cyan">Tuân thủ Bảo mật</span></h1>
+                    <p class="text-slate-400 font-light text-base">Tiêu chuẩn Quốc tế - An toàn thông tin Quốc gia.</p>
+                </div>
+                
+                <!-- Security Badge -->
+                <div class="flex items-center gap-3">
+                    <div class="px-4 py-2 rounded-lg bg-emerald-900/20 border border-emerald-500/30 flex items-center gap-2">
+                        <i class="ph-fill ph-shield-check text-emerald-400 text-xl"></i>
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-emerald-500 font-bold uppercase leading-none">ISO 27001</span>
+                            <span class="text-[8px] text-emerald-400/70 uppercase">Certified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content (85%) -->
+        <main class="flex-1 grid grid-cols-2 gap-0 relative z-10 h-full overflow-hidden">
+            
+            <!-- LEFT COLUMN: Visual (50%) -->
+            <div class="relative h-full border-r border-slate-800 group bg-slate-900/50">
+                <!-- Image Container -->
+                <div class="absolute inset-0 p-8 pb-16">
+                    <div class="w-full h-full rounded-2xl overflow-hidden relative shadow-2xl border border-slate-700/50">
+                        <!-- Specified Image Source -->
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/face-decode.png" 
+                             alt="Face Decoding Security Visualization" 
+                             class="w-full h-full object-cover transition-transform duration-1000 transform group-hover:scale-105 filter contrast-110">
+                        
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+
+                        <!-- Tech Overlay Graphics -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[60%] border border-cyan-500/20 rounded-lg pointer-events-none">
+                            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-cyan-500"></div>
+                            <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-cyan-500"></div>
+                            <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-cyan-500"></div>
+                            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-cyan-500"></div>
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-cyan-500/10 text-6xl font-black tracking-tighter">SECURE</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="absolute bottom-8 left-0 right-0 text-center z-20">
+                    <div class="inline-flex items-center gap-2 bg-black/80 backdrop-blur-md border border-slate-700 px-4 py-2 rounded-full shadow-lg">
+                        <div class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></div>
+                        <p class="text-slate-300 text-xs font-mono">
+                            Mô hình Trung tâm Dữ liệu <strong class="text-white">Tier 3</strong> & Lớp bảo mật <strong class="text-white">Vector hóa</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Specs & Legal (50%) -->
+            <div class="h-full flex flex-col p-8 gap-4 justify-center bg-slate-900/20">
+                
+                <!-- BLOCK 1: Data Center Infra -->
+                <div class="glass-card p-5 rounded-2xl relative overflow-hidden tech-line-decoration group">
+                    <!-- Background Glow -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all"></div>
+
+                    <h3 class="text-sm font-bold text-blue-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                        <i class="ph-bold ph-hard-drives text-lg"></i> Hạ tầng Data Center
+                    </h3>
+
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+                            <div>
+                                <span class="text-slate-400 text-[10px] block uppercase font-bold">Chủ trì quản lý</span>
+                                <span class="text-white text-xs font-medium">Trung tâm Quản lý Giao thông Công cộng <br><span class="text-slate-500 text-[10px]">(Trực thuộc Sở Xây dựng TP.HCM)</span></span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+                            <div>
+                                <span class="text-slate-400 text-[10px] block uppercase font-bold">Tiêu chuẩn</span>
+                                <span class="text-slate-200 text-xs">Datacenter đạt chuẩn <strong class="text-neon-cyan">Tier 3</strong> (Uptime Institute)</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+                            <div>
+                                <span class="text-slate-400 text-[10px] block uppercase font-bold">Vận hành</span>
+                                <span class="text-slate-200 text-xs">Hoạt động liên tục <strong class="text-white">24/7</strong>, dự phòng <strong class="text-white">N+1</strong></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BLOCK 2: Compliance -->
+                <div class="glass-card p-5 rounded-2xl relative overflow-hidden border-l-4 border-l-emerald-500 group">
+                    <!-- Background Glow -->
+                    <div class="absolute bottom-0 right-0 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl group-hover:bg-emerald-500/20 transition-all"></div>
+
+                    <h3 class="text-sm font-bold text-emerald-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+                        <i class="ph-bold ph-scroll text-lg"></i> Tuân thủ Nghị định 13/2023/NĐ-CP
+                    </h3>
+
+                    <div class="grid grid-cols-1 gap-2">
+                        <!-- Legal Item -->
+                        <div class="flex items-start gap-3 p-2 rounded hover:bg-white/5 transition-colors">
+                            <i class="ph-fill ph-gavel text-emerald-500 text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-xs">Cam kết Pháp lý</h4>
+                                <p class="text-slate-400 text-[10px] leading-relaxed mt-0.5">
+                                    Tuân thủ tuyệt đối quy định về <span class="text-emerald-300">bảo vệ dữ liệu cá nhân</span> của Chính phủ.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Tech Item -->
+                        <div class="flex items-start gap-3 p-2 rounded hover:bg-white/5 transition-colors">
+                            <i class="ph-fill ph-lock-key text-emerald-500 text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-xs">Công nghệ Mã hóa</h4>
+                                <p class="text-slate-400 text-[10px] leading-relaxed mt-0.5">
+                                    Dữ liệu khuôn mặt được mã hóa thành <strong class="text-neon-emerald">Vector</strong> (chuỗi ký tự số), không thể dịch ngược.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Privacy Item -->
+                        <div class="flex items-start gap-3 p-2 rounded hover:bg-white/5 transition-colors">
+                            <i class="ph-fill ph-eye-slash text-emerald-500 text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-xs">Quyền Riêng tư</h4>
+                                <p class="text-slate-400 text-[10px] leading-relaxed mt-0.5">
+                                    Cam kết <span class="text-white border-b border-dashed border-slate-500">không lưu ảnh gốc</span> tại thiết bị Cổng (Gate) để tránh lộ lọt.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

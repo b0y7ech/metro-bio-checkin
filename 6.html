@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 6: System Integration Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { 
+            background-color: #000000; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Inter', sans-serif; 
+            overflow: hidden;
+        }
+        
+        /* Slide Container 16:9 */
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            background: radial-gradient(circle at 50% 10%, #1e293b 0%, #0f172a 100%);
+            position: relative; 
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        /* Glassmorphism */
+        .glass-box {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .layer-label {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+        }
+
+        /* Connecting Lines */
+        .connector-v {
+            width: 2px;
+            background: linear-gradient(to bottom, #94a3b8 50%, transparent 50%);
+            background-size: 100% 10px;
+        }
+
+        .flow-line {
+            position: absolute;
+            height: 2px;
+            background: #10b981; /* Emerald 500 */
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+            z-index: 0;
+        }
+
+        /* Animations */
+        @keyframes flow-pulse {
+            0% { opacity: 0.3; transform: scaleX(0.9); }
+            50% { opacity: 1; transform: scaleX(1); }
+            100% { opacity: 0.3; transform: scaleX(0.9); }
+        }
+        .animate-flow {
+            animation: flow-pulse 1.5s infinite ease-in-out;
+        }
+
+        /* Specific Colors */
+        .border-gotrust { border-color: #3b82f6; } /* Blue */
+        .bg-gotrust { background: rgba(59, 130, 246, 0.15); }
+        
+        .border-fpt { border-color: #f97316; } /* Orange */
+        .bg-fpt { background: rgba(249, 115, 22, 0.15); }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Background Grid -->
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+
+        <!-- Header (15%) -->
+        <header class="px-12 pt-8 z-10">
+            <div class="flex items-center gap-3 mb-2">
+                <span class="bg-blue-600 text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">System Architecture</span>
+                <span class="text-slate-400 text-[10px] uppercase tracking-widest">Slide 06</span>
+            </div>
+            <div class="flex justify-between items-end border-b border-slate-700/50 pb-4">
+                <div>
+                    <h1 class="text-4xl font-bold text-white mb-1">Mô hình Tích hợp: <span class="text-blue-400">GoTRUST</span> x <span class="text-orange-400">FPT IS</span></h1>
+                    <p class="text-slate-400 font-light">Kết nối hệ thống <span class="text-blue-300">Định danh Sinh trắc học</span> & <span class="text-orange-300">Soát vé Tự động (AFC)</span></p>
+                </div>
+                <!-- Mini Legend -->
+                <div class="flex gap-4 text-xs">
+                    <div class="flex items-center gap-2"><div class="w-3 h-3 rounded bg-blue-500"></div> GoTRUST Core</div>
+                    <div class="flex items-center gap-2"><div class="w-3 h-3 rounded bg-orange-500"></div> FPT IS Core</div>
+                    <div class="flex items-center gap-2"><div class="w-3 h-3 rounded bg-emerald-500"></div> Real-time Flow</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body (85%) -->
+        <main class="flex-1 flex p-8 gap-6 z-10 h-full">
+            
+            <!-- Left: The Coded Diagram (70%) -->
+            <div class="w-[70%] flex flex-col justify-between relative h-full pb-4">
+                
+                <!-- LAYER 1: APP / UI -->
+                <div class="flex-1 flex items-center relative pl-12 border-l border-dashed border-slate-700/50">
+                    <span class="absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-slate-500 text-xs font-bold tracking-widest origin-center whitespace-nowrap">LAYER 1: INTERFACE</span>
+                    
+                    <div class="w-full flex justify-center flex-col items-center z-10">
+                        <div class="glass-box border-gotrust bg-gotrust rounded-xl p-4 w-[280px] text-center relative group">
+                            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-bold px-2 rounded-full">Metro App</div>
+                            <div class="text-blue-300 font-bold text-lg mb-1 flex justify-center items-center gap-2">
+                                <i class="ph-fill ph-scan text-2xl"></i> GoTRUST SDK
+                            </div>
+                            <div class="text-slate-400 text-xs flex justify-center gap-3">
+                                <span class="bg-black/30 px-2 py-0.5 rounded">eKYC</span>
+                                <span class="bg-black/30 px-2 py-0.5 rounded">Liveness Check</span>
+                            </div>
+                            
+                            <!-- Down Arrow -->
+                            <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                                <div class="h-8 w-0.5 bg-gradient-to-b from-blue-500 to-slate-700"></div>
+                                <div class="text-[10px] text-slate-400 bg-slate-900 px-1 mt-1 whitespace-nowrap">Đăng ký khuôn mặt</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LAYER 2: BACKEND / API -->
+                <div class="flex-1 flex items-center relative pl-12 border-l border-dashed border-slate-700/50 bg-slate-900/30 rounded-lg my-2">
+                    <span class="absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-slate-500 text-xs font-bold tracking-widest origin-center whitespace-nowrap">LAYER 2: BACKEND</span>
+
+                    <div class="w-full flex justify-center gap-16 items-center z-10 relative">
+                        <!-- Connecting Line between Servers -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160px] h-[2px] bg-emerald-500/30"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-slate-900 px-2 text-[9px] text-emerald-400 border border-emerald-500/30 rounded flex items-center gap-1">
+                            <i class="ph-bold ph-arrows-left-right"></i> Mapping API & Sync
+                        </div>
+
+                        <!-- GoTRUST Server -->
+                        <div class="glass-box border-gotrust bg-gotrust rounded-xl p-5 w-[240px] relative">
+                            <h3 class="text-blue-400 font-bold text-sm mb-2 flex items-center gap-2"><i class="ph-fill ph-hard-drives"></i> GoTRUST Server</h3>
+                            <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside marker:text-blue-500">
+                                <li>Biometric Engine</li>
+                                <li>Face Vectors DB</li>
+                            </ul>
+                            <!-- Flow down -->
+                            <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-0.5 h-10 bg-slate-700"></div>
+                        </div>
+
+                        <!-- FPT IS Core -->
+                        <div class="glass-box border-fpt bg-fpt rounded-xl p-5 w-[240px] relative">
+                            <h3 class="text-orange-400 font-bold text-sm mb-2 flex items-center gap-2"><i class="ph-fill ph-database"></i> FIS AFC Core</h3>
+                            <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside marker:text-orange-500">
+                                <li>Ticket Accounts</li>
+                                <li>Fare Rules Engine</li>
+                            </ul>
+                             <!-- Flow down -->
+                             <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-0.5 h-10 bg-slate-700"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LAYER 3: EDGE / STATION -->
+                <div class="flex-1 flex items-center relative pl-12 border-l border-dashed border-slate-700/50">
+                    <span class="absolute left-0 top-1/2 -translate-y-1/2 -rotate-90 text-slate-500 text-xs font-bold tracking-widest origin-center whitespace-nowrap">LAYER 3: STATION</span>
+
+                    <div class="w-full flex justify-center gap-10 items-center z-10 relative">
+                        
+                        <!-- Flow Arrow Green -->
+                        <div class="absolute top-1/2 left-[38%] right-[38%] h-0.5 bg-emerald-500 animate-pulse z-0"></div>
+                        <div class="absolute top-[40%] left-1/2 -translate-x-1/2 text-[10px] font-bold text-emerald-400 bg-black/80 px-1 z-10">
+                            Send User ID (200ms)
+                        </div>
+
+                        <!-- Camera Device -->
+                        <div class="glass-box border-gotrust bg-slate-900 rounded-lg p-3 w-[180px] flex flex-col items-center z-10 relative">
+                            <div class="w-10 h-10 rounded-full bg-blue-900/50 border border-blue-500/50 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                                <i class="ph-fill ph-camera text-blue-400 text-xl"></i>
+                            </div>
+                            <div class="text-white font-bold text-xs">Camera AI</div>
+                            <div class="text-slate-500 text-[10px]">GoTRUST Edge</div>
+                            <i class="ph-bold ph-caret-right text-emerald-500 absolute -right-6 top-1/2 -translate-y-1/2 text-xl"></i>
+                        </div>
+
+                        <!-- Gate Controller -->
+                        <div class="glass-box border-fpt bg-slate-900 rounded-lg p-3 w-[180px] flex flex-col items-center z-10 relative">
+                            <div class="w-10 h-10 rounded-full bg-orange-900/50 border border-orange-500/50 flex items-center justify-center mb-2">
+                                <i class="ph-fill ph-cpu text-orange-400 text-xl"></i>
+                            </div>
+                            <div class="text-white font-bold text-xs">Gate Controller</div>
+                            <div class="text-slate-500 text-[10px]">FPT IS Hardware</div>
+                            
+                            <!-- Output Arrow -->
+                            <div class="absolute -right-16 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                                <div class="h-0.5 w-8 bg-emerald-500"></div>
+                                <div class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 px-2 py-1 rounded text-[10px] font-bold uppercase whitespace-nowrap shadow-[0_0_10px_rgba(16,185,129,0.4)]">
+                                    Open Barrier
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right: Visual Context (30%) -->
+            <div class="w-[30%] h-full flex flex-col gap-4">
+                <div class="text-xs font-bold text-slate-500 uppercase tracking-widest">Real-world Deployment</div>
+                <div class="flex-1 rounded-2xl border border-slate-700 bg-slate-800/50 overflow-hidden relative group">
+                    <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/biometric-intergrated.png" 
+                         alt="Biometric Integration Context" 
+                         class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+                         onerror="this.src='https://placehold.co/400x600/1e293b/3b82f6?text=System+Diagram+Visual'">
+                    
+                    <!-- Overlay Gradient -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                    
+                    <!-- Context Tag -->
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                            <span class="text-white text-xs font-semibold">System Online</span>
+                        </div>
+                        <p class="text-slate-400 text-[10px] leading-relaxed">
+                            Mô hình triển khai thực tế tại các nhà ga Metro Bến Thành - Suối Tiên, đảm bảo tính dự phòng và bảo mật cao.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

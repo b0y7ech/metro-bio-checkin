@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 7: Hardware & Gate Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { 
+            background-color: #050505; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Inter', sans-serif; 
+            overflow: hidden;
+        }
+        
+        /* Slide Container 16:9 */
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            background: linear-gradient(to bottom right, #0f172a 0%, #020617 100%);
+            position: relative; 
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        /* Tech Grid Background */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(30, 41, 59, 0.5);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Timeline Connector */
+        .timeline-line {
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: linear-gradient(to bottom, #334155 0%, #334155 80%, transparent 100%);
+            z-index: 0;
+        }
+        .last-step .timeline-line { display: none; }
+
+        /* Highlight Text */
+        .text-neon-cyan { color: #22d3ee; text-shadow: 0 0 10px rgba(34, 211, 238, 0.3); }
+        .text-neon-green { color: #4ade80; text-shadow: 0 0 10px rgba(74, 222, 128, 0.3); }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container grid-bg">
+        
+        <!-- Header (15%) -->
+        <header class="px-12 pt-10 pb-2 z-20 border-b border-slate-800/50 bg-slate-900/60 backdrop-blur-sm">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-slate-800 text-cyan-400 border border-cyan-500/30 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider font-mono">Infra_Upgrade</span>
+                        <span class="text-slate-500 text-[10px] font-mono tracking-widest">SLIDE 07</span>
+                    </div>
+                    <h1 class="text-4xl font-black text-white tracking-tight mb-1">Hạ tầng Kiểm soát: <span class="text-neon-green">Tích hợp Đa Công nghệ</span></h1>
+                    <p class="text-slate-400 font-light text-base">Nâng cấp thông minh trên nền tảng hạ tầng hiện hữu.</p>
+                </div>
+                <!-- Status Badge -->
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700">
+                    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                    <span class="text-[10px] font-bold text-slate-300 uppercase">System Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content (85%) -->
+        <main class="flex-1 grid grid-cols-2 gap-0 relative z-10 h-full overflow-hidden">
+            
+            <!-- LEFT COLUMN: Visual (50%) -->
+            <div class="relative h-full border-r border-slate-800 group overflow-hidden bg-slate-900/50">
+                <!-- Image Container with Zoom Effect -->
+                <div class="absolute inset-0 p-8 pb-16">
+                    <div class="w-full h-full rounded-2xl overflow-hidden relative shadow-2xl border border-slate-700/50">
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/cccd-face.jpg" 
+                             alt="Nippon Signal Gate with RAR" 
+                             class="w-full h-full object-cover transition-transform duration-1000 transform group-hover:scale-105">
+                        
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                        
+                        <!-- Tech Overlay Lines -->
+                        <div class="absolute inset-0 opacity-20 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/grid-me.png')]"></div>
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="absolute bottom-8 left-0 right-0 text-center z-20">
+                    <div class="inline-block bg-black/60 backdrop-blur-md border border-slate-600 px-4 py-2 rounded-lg">
+                        <p class="text-slate-300 text-xs font-mono">
+                            <i class="ph-fill ph-camera text-cyan-400 mr-1.5"></i>
+                            Mô phỏng thiết bị <strong class="text-white">RAR</strong> gắn trên cổng <strong class="text-white">Nippon Signal</strong> hiện hữu
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Specs & Process (50%) -->
+            <div class="h-full flex flex-col p-10 gap-8 overflow-y-auto">
+                
+                <!-- BLOCK 1: HARDWARE COMPONENTS -->
+                <div>
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-cpu text-lg text-cyan-500"></i> Thành phần Phần cứng
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <!-- Item 1: Existing Gate -->
+                        <div class="glass-card p-4 rounded-xl flex items-start gap-4 border-l-2 border-l-slate-500">
+                            <div class="mt-1 text-slate-400"><i class="ph-duotone ph-door-open text-2xl"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm mb-1">Hệ thống cửa Metro đã trang bị</h4>
+                                <p class="text-slate-400 text-xs leading-relaxed">
+                                    Tận dụng cổng Speed Gate (<span class="text-neon-cyan font-semibold">Nippon Signal</span>) hiện có. 
+                                    <span class="text-emerald-400 font-medium">Không thay thế</span>, không lãng phí đầu tư công.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: RAR Module -->
+                        <div class="glass-card p-4 rounded-xl flex items-start gap-4 border-l-2 border-l-cyan-500 bg-cyan-900/10">
+                            <div class="mt-1 text-cyan-400"><i class="ph-duotone ph-webcam text-2xl"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm mb-1">Module Xác thực RAR (Gắn thêm)</h4>
+                                <p class="text-slate-400 text-xs leading-relaxed">
+                                    Camera AI nhận diện khuôn mặt & Đầu đọc thẻ Chip CCCD (<span class="text-white">Tiêu chuẩn Bộ Công An</span>).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BLOCK 2: EXPERIENCE FLOW -->
+                <div class="flex-1">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-bold ph-person-simple-walk text-lg text-green-500"></i> Luồng Trải nghiệm
+                    </h3>
+
+                    <div class="relative space-y-0 pl-2">
+                        <!-- Timeline Step 1 -->
+                        <div class="relative pl-10 pb-6">
+                            <div class="timeline-line"></div>
+                            <div class="absolute left-0 top-0 w-10 h-10 flex items-center justify-center bg-slate-900 rounded-full border border-slate-700 z-10">
+                                <span class="text-xs font-bold text-cyan-400">01</span>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Nhận diện (Detection)</h4>
+                                <p class="text-slate-400 text-xs mt-0.5">Camera bắt khuôn mặt từ xa (<span class="text-cyan-400">3m</span>).</p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Step 2 -->
+                        <div class="relative pl-10 pb-6">
+                            <div class="timeline-line"></div>
+                            <div class="absolute left-0 top-0 w-10 h-10 flex items-center justify-center bg-slate-900 rounded-full border border-slate-700 z-10">
+                                <span class="text-xs font-bold text-blue-400">02</span>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Xử lý (Processing)</h4>
+                                <p class="text-slate-400 text-xs mt-0.5">So khớp dữ liệu tại biên (<span class="text-blue-400">< 0.2s</span>).</p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Step 3 -->
+                        <div class="relative pl-10 last-step">
+                            <div class="timeline-line"></div>
+                            <div class="absolute left-0 top-0 w-10 h-10 flex items-center justify-center bg-green-900/30 rounded-full border border-green-500/50 z-10 shadow-[0_0_10px_rgba(34,197,94,0.3)]">
+                                <i class="ph-bold ph-check text-green-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Mở cổng (Access)</h4>
+                                <p class="text-slate-400 text-xs mt-0.5">Cánh cửa thu lại tự động, <span class="text-neon-green font-medium">Walk-through</span> không cần dừng.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

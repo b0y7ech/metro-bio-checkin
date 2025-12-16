@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 11: Thank You & Contact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { 
+            background-color: #050505; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Inter', sans-serif; 
+            overflow: hidden;
+        }
+        
+        /* Slide Container 16:9 */
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            background: linear-gradient(to bottom right, #0f172a 0%, #020617 100%);
+            position: relative; 
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        /* Tech Grid Background */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-5px);
+            background: rgba(30, 41, 59, 0.6);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .avatar-glow {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container grid-bg flex items-center justify-center relative">
+        
+        <!-- Ambient Background Glows -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <!-- Main Content -->
+        <div class="z-10 text-center w-full max-w-4xl">
+            
+            <h1 class="text-6xl font-black tracking-tight mb-2 text-gradient">Trân trọng Cảm ơn</h1>
+            <p class="text-slate-400 text-lg font-light mb-12">Chúng tôi sẵn sàng đồng hành cùng Metro TP.HCM trong kỷ nguyên số.</p>
+
+            <!-- Contact Card -->
+            <div class="glass-card p-10 rounded-3xl inline-flex items-center gap-10 text-left mx-auto">
+                
+                <!-- Avatar/Profile Image Placeholder -->
+                <div class="relative w-40 h-40 rounded-full p-1 bg-gradient-to-br from-blue-400 to-indigo-600 avatar-glow shrink-0">
+                    <div class="w-full h-full rounded-full bg-slate-900 overflow-hidden flex items-center justify-center">
+                        <i class="ph-fill ph-user text-6xl text-slate-700"></i>
+                        <!-- Replace image src below with real photo if available -->
+                        <!-- <img src="URL_TO_PHOTO" class="w-full h-full object-cover"> -->
+                    </div>
+                    <!-- Status Dot -->
+                    <div class="absolute bottom-2 right-2 w-6 h-6 bg-green-500 border-4 border-slate-900 rounded-full"></div>
+                </div>
+
+                <!-- Info -->
+                <div>
+                    <h2 class="text-4xl font-bold text-white mb-1">Bách Trần</h2>
+                    <div class="text-sm font-mono font-bold text-blue-400 uppercase tracking-[0.2em] mb-6">Chief Executive Officer</div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-4 group cursor-pointer">
+                            <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 group-hover:text-white group-hover:bg-blue-600 transition-colors">
+                                <i class="ph-fill ph-phone text-xl"></i>
+                            </div>
+                            <span class="text-slate-300 text-lg group-hover:text-white transition-colors tracking-wide">0969 427 306</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 group cursor-pointer">
+                            <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 group-hover:text-white group-hover:bg-blue-600 transition-colors">
+                                <i class="ph-fill ph-envelope-simple text-xl"></i>
+                            </div>
+                            <span class="text-slate-300 text-lg group-hover:text-white transition-colors tracking-wide">bach.tran@gotrust.vn</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- QR Code Placeholder (Optional) -->
+                <div class="pl-10 border-l border-slate-700/50 hidden md:block">
+                     <div class="w-24 h-24 bg-white rounded-lg p-1">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=BEGIN%3AVCARD%0AVERSION%3A3.0%0AN%3ABach%3BTran%0AFN%3ABach%20Tran%0ATITLE%3ACEO%0AORG%3AGoTRUST%0ATEL%3A0969427306%0AEMAIL%3Abach.tran%40gotrust.vn%0AEND%3AVCARD" alt="vCard QR" class="w-full h-full">
+                     </div>
+                     <div class="text-[10px] text-center text-slate-500 mt-2 font-mono">SCAN CONTACT</div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="absolute bottom-8 text-center w-full">
+            <div class="flex items-center justify-center gap-2 opacity-30">
+                <i class="ph-fill ph-copyright"></i>
+                <span class="text-xs font-mono text-white tracking-widest">2025 GOTRUST TECHNOLOGY JSC. ALL RIGHTS RESERVED.</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

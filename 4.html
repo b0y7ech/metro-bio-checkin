@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 4 - Multi-method Check-in (Updated)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepBlue: '#0F172A',
+                        neonCyan: '#22d3ee',
+                        highlightGold: '#F59E0B',
+                        vneidRed: '#E11D48', // New color for App VNeID
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow-gold': '0 0 20px rgba(245, 158, 11, 0.3)',
+                        'glow-red': '0 0 20px rgba(225, 29, 72, 0.3)',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            background-color: #000; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Inter', sans-serif; 
+            overflow: hidden;
+        }
+        
+        /* Fixed Slide Container */
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            background-color: #0F172A; 
+            position: relative; 
+            overflow: hidden; 
+            box-shadow: 0 0 60px rgba(0,0,0,0.7);
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        /* Background Texture */
+        .bg-mesh {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 50% -20%, rgba(34, 211, 238, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 0% 100%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        /* Card Styles */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .glass-card:hover {
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 140px;
+        }
+        
+        .card-image-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(30, 41, 59, 1), transparent);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .anim-item-1 { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; animation-delay: 0.2s; }
+        .anim-item-2 { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; animation-delay: 0.3s; }
+        .anim-item-3 { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; animation-delay: 0.4s; }
+        .anim-item-4 { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; animation-delay: 0.5s; }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Background -->
+        <div class="bg-mesh"></div>
+        <div class="grid-pattern"></div>
+        
+        <!-- Header -->
+        <header class="relative z-10 px-12 pt-10 pb-2 flex justify-between items-end">
+            <div class="anim-item-1">
+                <div class="flex items-center gap-3 mb-1">
+                    <div class="w-1.5 h-6 bg-neonCyan rounded-full shadow-[0_0_8px_rgba(34,211,238,0.8)]"></div>
+                    <h2 class="text-neonCyan text-xs font-bold tracking-[0.2em] uppercase">Check-in Flexibility</h2>
+                </div>
+                <h1 class="text-3xl font-bold text-white mb-1">
+                    Hệ thống Check-in Đa phương thức
+                </h1>
+                <p class="text-slate-400 text-base font-light">
+                    Linh hoạt & Bảo mật - Tối ưu hóa trải nghiệm cho <span class="text-white font-medium">mọi đối tượng hành khách</span>.
+                </p>
+            </div>
+            
+            <!-- Logo -->
+            <div class="opacity-80 anim-item-1">
+                 <img src="https://s3.cloud.cmctelecom.vn/logo/gotrust.png" alt="GoTRUST" class="h-6 object-contain brightness-0 invert opacity-60">
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="relative z-10 px-12 py-8 flex-grow">
+            <div class="grid grid-cols-4 gap-6 h-full">
+
+                <!-- CARD 1: CCCD Chip -->
+                <article class="anim-item-1 glass-card rounded-2xl flex flex-col h-full group">
+                    <div class="card-image-wrapper">
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/cccd-face.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="CCCD Checkin">
+                    </div>
+                    
+                    <div class="p-5 flex flex-col flex-grow -mt-4 relative z-10">
+                        <div class="w-10 h-10 rounded-lg bg-slate-700/80 backdrop-blur border border-slate-500 flex items-center justify-center mb-3 shadow-lg">
+                            <i class="ph-fill ph-credit-card text-xl text-sky-400"></i>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-white mb-3">Thẻ CCCD Gắn Chip</h3>
+
+                        <ul class="space-y-3 text-xs text-slate-300 flex-grow">
+                            <li class="flex gap-2">
+                                <i class="ph-bold ph-arrows-left-right text-sky-400 mt-0.5 min-w-[12px]"></i>
+                                <span><strong>Quy trình:</strong> Chạm thẻ vật lý + Soi khuôn mặt đối chiếu.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <i class="ph-bold ph-users text-sky-400 mt-0.5 min-w-[12px]"></i>
+                                <span><strong>Đối tượng:</strong> Khách vãng lai, Người cao tuổi không thạo smartphone.</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[10px] text-slate-500">
+                            <span>Độ trễ xử lý chip</span>
+                            <span class="text-sky-400 font-bold bg-sky-900/30 px-2 py-0.5 rounded">~ 2s</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CARD 2: Face Only -->
+                <article class="anim-item-2 glass-card rounded-2xl flex flex-col h-full group">
+                    <div class="card-image-wrapper">
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/face-only.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Face Only">
+                    </div>
+
+                    <div class="p-5 flex flex-col flex-grow -mt-4 relative z-10">
+                        <div class="w-10 h-10 rounded-lg bg-slate-700/80 backdrop-blur border border-slate-500 flex items-center justify-center mb-3 shadow-lg">
+                            <i class="ph-fill ph-face-mask text-xl text-teal-400"></i>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-white mb-3">Khuôn mặt (Face Only)</h3>
+
+                        <ul class="space-y-3 text-xs text-slate-300 flex-grow">
+                            <li class="flex gap-2">
+                                <i class="ph-bold ph-person-simple-walk text-teal-400 mt-0.5 min-w-[12px]"></i>
+                                <span><strong>Quy trình:</strong> Đi qua cổng không dừng (Walk-through).</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <i class="ph-bold ph-briefcase text-teal-400 mt-0.5 min-w-[12px]"></i>
+                                <span><strong>Đối tượng:</strong> Khách vé tháng, Commuter đi làm hàng ngày.</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[10px] text-slate-500">
+                            <span>Tốc độ nhận diện</span>
+                            <span class="text-teal-400 font-bold bg-teal-900/30 px-2 py-0.5 rounded">< 0.5s</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CARD 3: App VNeID (UPDATED) -->
+                <article class="anim-item-3 glass-card rounded-2xl flex flex-col h-full group border-vneidRed/30 hover:shadow-glow-red">
+                    <div class="card-image-wrapper">
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/vneid-checkin.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="App VNeID">
+                    </div>
+
+                    <div class="p-5 flex flex-col flex-grow -mt-4 relative z-10">
+                        <!-- Icon changed to reflect VNeID Scanning -->
+                        <div class="w-10 h-10 rounded-lg bg-vneidRed/10 backdrop-blur border border-vneidRed/30 flex items-center justify-center mb-3 shadow-lg">
+                            <i class="ph-fill ph-scan text-xl text-vneidRed"></i>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-white mb-3">App VNeID</h3>
+
+                        <ul class="space-y-3 text-xs text-slate-300 flex-grow">
+                            <li class="flex gap-2">
+                                <i class="ph-bold ph-qr-code text-vneidRed mt-0.5 min-w-[12px]"></i>
+                                <span><strong>Quy trình:</strong> Sử dụng QR định danh VNeID &rarr; Check-in khuôn mặt &rarr; Vào cổng.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <i class="ph-bold ph-user-circle text-vneidRed mt-0.5 min-w-[12px]"></i>
+                                <span><strong>Đối tượng:</strong> Khách hàng thường sử dụng ứng dụng VNeID.</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[10px] text-slate-500">
+                            <span>Loại xác thực</span>
+                            <span class="text-vneidRed font-bold bg-vneidRed/10 px-2 py-0.5 rounded border border-vneidRed/20">Standard</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CARD 4: VNeID C06 Policy (UPDATED) -->
+                <article class="anim-item-4 glass-card rounded-2xl flex flex-col h-full group border-highlightGold/60 shadow-glow-gold bg-highlightGold/5">
+                    <div class="card-image-wrapper">
+                         <!-- Badge -->
+                         <div class="absolute top-2 right-2 bg-highlightGold text-slate-900 text-[9px] font-bold px-2 py-1 rounded shadow-lg z-20 uppercase tracking-wider">
+                            Priority
+                        </div>
+                        <img src="https://s3.cloud.cmctelecom.vn/vtmd/metro/vneid-policy.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="VNeID Policy">
+                    </div>
+
+                    <div class="p-5 flex flex-col flex-grow -mt-4 relative z-10">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-highlightGold to-orange-600 backdrop-blur border border-white/20 flex items-center justify-center mb-3 shadow-lg">
+                            <i class="ph-fill ph-star text-xl text-white"></i>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                            VNeID
+                            <span class="text-[9px] font-bold text-slate-900 bg-highlightGold px-1 rounded">C06</span>
+                        </h3>
+                        <p class="text-[10px] text-highlightGold font-semibold mb-2">Định danh Quốc gia</p>
+
+                        <ul class="space-y-3 text-xs text-slate-300 flex-grow">
+                            <li class="flex gap-2">
+                                <i class="ph-bold ph-list-checks text-highlightGold mt-0.5 min-w-[12px]"></i>
+                                <span><strong>Quy trình:</strong> Đăng ký mục Metro/Bus &rarr; Quét QR ưu tiên &rarr; Xác thực khuôn mặt.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <i class="ph-bold ph-medal text-highlightGold mt-0.5 min-w-[12px]"></i>
+                                <span><strong>Đối tượng:</strong> Người có công, Chính sách (Miễn phí/Ưu tiên).</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] text-slate-400">
+                            <span>Chính sách</span>
+                            <span class="text-highlightGold font-bold bg-highlightGold/20 px-2 py-0.5 rounded">Miễn phí 100%</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="h-10 w-full px-12 flex items-center justify-between text-[10px] text-slate-500 border-t border-white/5 bg-slate-900/50 backdrop-blur-md z-20">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-slate-600 rounded-full"></span>
+                <span>© 2024 GoTRUST Proposal. Confidential.</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span>Slide 04</span>
+                <div class="w-16 h-1 bg-slate-700 rounded-full overflow-hidden">
+                    <div class="h-full w-[80%] bg-neonCyan"></div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>

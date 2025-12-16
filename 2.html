@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 2 - Context & Challenges</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepBlue: '#0F172A',
+                        neonCyan: '#22d3ee',
+                        accentTeal: '#10B981',
+                        alertRed: '#F43F5E',
+                        legalBlue: '#3B82F6',
+                        welfareGreen: '#10B981',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow-red': '0 0 20px -5px rgba(244, 63, 94, 0.5)',
+                        'glow-blue': '0 0 20px -5px rgba(59, 130, 246, 0.5)',
+                        'glow-green': '0 0 20px -5px rgba(16, 185, 129, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            background-color: #000; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Inter', sans-serif; 
+            overflow: hidden;
+        }
+        
+        /* Fixed Slide Container */
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            background-color: #0F172A; 
+            position: relative; 
+            overflow: hidden; 
+            box-shadow: 0 0 60px rgba(0,0,0,0.7);
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        /* Background Textures - Consistent with Slide 1 but adjusted */
+        .bg-mesh {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 10% 90%, rgba(15, 23, 42, 1) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Animations */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .anim-title { animation: slideUpFade 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards; opacity: 0; animation-delay: 0.1s; }
+        .anim-card-1 { animation: slideUpFade 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards; opacity: 0; animation-delay: 0.3s; }
+        .anim-card-2 { animation: slideUpFade 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards; opacity: 0; animation-delay: 0.5s; }
+        .anim-card-3 { animation: slideUpFade 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards; opacity: 0; animation-delay: 0.7s; }
+
+        /* Connector Lines (Abstract Flow) */
+        .connector-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Background -->
+        <div class="bg-mesh"></div>
+        <div class="grid-pattern"></div>
+        
+        <!-- Header Section -->
+        <header class="relative z-10 px-16 pt-12 pb-6 flex justify-between items-end border-b border-white/5 bg-slate-900/20 backdrop-blur-sm">
+            <div class="anim-title max-w-4xl">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-1.5 h-8 bg-neonCyan rounded-full shadow-[0_0_10px_rgba(34,211,238,0.8)]"></div>
+                    <h2 class="text-neonCyan text-sm font-bold tracking-[0.2em] uppercase">Context & Challenges</h2>
+                </div>
+                <h1 class="text-4xl font-bold text-white mb-2 leading-tight">
+                    Bối cảnh & Thách thức Chiến lược
+                </h1>
+                <p class="text-slate-400 text-lg font-light">
+                    Thúc đẩy bởi <span class="text-white font-medium">Nhu cầu Vận hành thực tế</span> & <span class="text-white font-medium">Chỉ đạo Chính phủ</span> (Đề án 06).
+                </p>
+            </div>
+            
+            <!-- Top Right Logo -->
+            <div class="opacity-80">
+                <img src="https://s3.cloud.cmctelecom.vn/logo/gotrust.png" alt="GoTRUST" class="h-8 object-contain brightness-0 invert opacity-60">
+            </div>
+        </header>
+
+        <!-- Body Section: 3 Column Grid -->
+        <main class="relative z-10 flex-grow px-16 py-10">
+            <!-- Background Connector Line visual aid -->
+            <div class="absolute top-[45%] left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent pointer-events-none"></div>
+
+            <div class="grid grid-cols-3 gap-8 h-full">
+                
+                <!-- Card 1: Operational Pressure -->
+                <article class="anim-card-1 glass-card rounded-2xl p-8 flex flex-col relative group hover:shadow-glow-red border-t-4 border-t-alertRed/70">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="text-6xl font-black text-white">01</span>
+                    </div>
+                    
+                    <!-- Icon -->
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500/20 to-rose-900/20 border border-rose-500/30 flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="ph-fill ph-timer text-3xl text-rose-400"></i>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-rose-400 transition-colors">Áp lực Vận hành</h3>
+                    
+                    <div class="flex-grow space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="ph-fill ph-train text-slate-500 mt-1"></i>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Metro số 1 đi vào vận hành thương mại với <strong class="text-white">lưu lượng hành khách lớn</strong>.
+                            </p>
+                        </div>
+                        <div class="p-3 bg-rose-500/10 rounded-lg border border-rose-500/20">
+                            <div class="flex items-center gap-2 mb-1 text-rose-400 text-xs font-bold uppercase">
+                                <i class="ph-bold ph-warning-circle"></i> Vấn đề
+                            </div>
+                            <p class="text-sm text-slate-200">
+                                Soát vé truyền thống gây ùn tắc. Cần tốc độ lưu thông <strong class="text-white">>40 người/phút</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Legal Mandate -->
+                <article class="anim-card-2 glass-card rounded-2xl p-8 flex flex-col relative group hover:shadow-glow-blue border-t-4 border-t-legalBlue/70">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="text-6xl font-black text-white">02</span>
+                    </div>
+
+                    <!-- Icon -->
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-900/20 border border-blue-500/30 flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="ph-fill ph-file-text text-3xl text-blue-400"></i>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">Mệnh lệnh Pháp lý</h3>
+
+                    <div class="flex-grow space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="ph-fill ph-gavel text-slate-500 mt-1"></i>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Chỉ thị <strong class="text-white">24/CT-TTg</strong> của Thủ tướng Chính phủ về chuyển đổi số.
+                            </p>
+                        </div>
+                        <div class="p-3 bg-blue-500/10 rounded-lg border border-blue-500/20">
+                            <div class="flex items-center gap-2 mb-1 text-blue-400 text-xs font-bold uppercase">
+                                <i class="ph-bold ph-shield-check"></i> Yêu cầu
+                            </div>
+                            <p class="text-sm text-slate-200">
+                                Bắt buộc xác thực sinh trắc học tích hợp <strong class="text-white">VNeID</strong> để kiểm soát an ninh.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Social Welfare -->
+                <article class="anim-card-3 glass-card rounded-2xl p-8 flex flex-col relative group hover:shadow-glow-green border-t-4 border-t-welfareGreen/70">
+                    <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="text-6xl font-black text-white">03</span>
+                    </div>
+
+                    <!-- Icon -->
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-900/20 border border-emerald-500/30 flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="ph-fill ph-heart text-3xl text-emerald-400"></i>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors">Bài toán An sinh</h3>
+
+                    <div class="flex-grow space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="ph-fill ph-users-three text-slate-500 mt-1"></i>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Chính sách miễn phí vé cho <strong class="text-white">Người cao tuổi & Người có công</strong>.
+                            </p>
+                        </div>
+                        <div class="p-3 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
+                            <div class="flex items-center gap-2 mb-1 text-emerald-400 text-xs font-bold uppercase">
+                                <i class="ph-bold ph-identification-card"></i> Khó khăn
+                            </div>
+                            <p class="text-sm text-slate-200">
+                                Kiểm tra giấy tờ thủ công tốn kém, chậm & <strong class="text-white">khó kiểm soát gian lận</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <!-- Simple Footer -->
+        <footer class="h-12 w-full px-16 flex items-center justify-between text-xs text-slate-500 border-t border-white/5 bg-slate-900/50 backdrop-blur-md z-20">
+            <div>© 2024 GoTRUST Proposal. Confidential.</div>
+            <div class="flex items-center gap-2">
+                <span>Slide 02</span>
+                <div class="w-20 h-1 bg-slate-700 rounded-full overflow-hidden">
+                    <div class="h-full w-[20%] bg-neonCyan"></div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
